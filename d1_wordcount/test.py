@@ -1,0 +1,1 @@
+counts[w] = counts.get(w,0) + 1
