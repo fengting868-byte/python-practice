@@ -1,0 +1,4 @@
+The quick brown fox jumps over the lazy dog.
+The dog was not amused, and the fox ran away.
+A quick fox is a lucky fox, but a lazy dog is still a dog.
+Never trust a fox that reads the documentation.
