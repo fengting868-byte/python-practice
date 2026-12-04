@@ -1,9 +1,13 @@
-with open("input.txt","r",encoding="utf-8") as f:
-    counts = {}
-    for w in f.read().lower().split():
-        counts[w] = counts.get(w,0) + 1
+import string
+def top_words(path, n=10):
+    with open(path, "r", encoding="utf-8") as f:
+        counts = {}
+        for w in f.read().lower().split():
+            w = w.strip(string.punctuation)
+            if len(w) >= 3:
+                counts[w] = counts.get(w, 0) + 1
+                ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    return ranked[:n]
 
-print(counts)
-top = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[:10]
-for i, (word, count) in enumerate(top, 1):
-    print(f"{i}. {word}   {count}")
+
+print(top_words("input.txt"))
