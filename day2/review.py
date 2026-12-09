@@ -1,7 +1,18 @@
 import os
+import sys
 
 from dotenv import load_dotenv
 from openai import OpenAI
+
+if len(sys.argv) < 2:
+    print("用法：python review.py <要审的文件.py>")
+    sys.exit(1)
+
+target = sys.argv[1]
+
+if not os.path.exists(target):
+    print(f"找不到文件：{target}")
+    sys.exit(1)
 
 load_dotenv(r"D:\newwenjian\.env")
 
@@ -10,7 +21,7 @@ client = OpenAI(
     base_url="https://api.deepseek.com",
 )
 
-with open(r"D:\dev\practice\day2\m1.py", encoding="utf-8") as f:
+with open(target, encoding="utf-8") as f:
     my_code = f.read()
 
 response = client.chat.completions.create(

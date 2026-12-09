@@ -1,3 +1,5 @@
+import pytest
+
 from wc_lib import top_words
 
 INPUT = r"D:\dev\practice\d1_wordcount\input.txt"
@@ -24,3 +26,7 @@ def test_min_len():
 def test_words_only():
     result = top_words(INPUT, 3, 3, True)
     assert isinstance(result[0], str)
+
+def test_missing_file_raises():
+    with pytest.raises(FileNotFoundError):
+        top_words("D:/dev/practice/d1_wordcount/这个文件不存在.txt")

@@ -1,6 +1,5 @@
 import string
 
-
 def top_words(path, n=10, min_len=3, words_only=False):
     with open(path, "r", encoding="utf-8") as f:
         counts = {}
