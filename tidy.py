@@ -40,9 +40,9 @@ def plan_moves(filenames):
     return result
 
 folder = sys.argv[1]
-go = "--go" in sys.argv
+go = "--move" in sys.argv
 
-names = os.listdir(folder)
+names = [n for n in os.listdir(folder) if os.path.isfile(os.path.join(folder, n))]
 plan = plan_moves(names)
 
 for src, dst in plan:
