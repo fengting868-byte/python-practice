@@ -45,12 +45,23 @@ go = "--move" in sys.argv
 names = [n for n in os.listdir(folder) if os.path.isfile(os.path.join(folder, n))]
 plan = plan_moves(names)
 
+moved = 0
+failed = 0
+
 for src, dst in plan:
     src_path = os.path.join(folder, src)
     dst_path = os.path.join(folder, dst)
     if not go:
         print(f"{src}  ->  {dst}")
     else:
-        os.makedirs(os.path.dirname(dst_path), exist_ok=True)
-        shutil.move(src_path, dst_path)
-        print(f"已移动: {src} -> {dst}")
+        try:
+            os.makedirs(os.path.dirname(dst_path), exist_ok=True)
+            shutil.move(src_path, dst_path)
+            print(f"已移动: {src} -> {dst}")
+            moved += 1
+        except OSError as e:
+            print(f"失败: {src} ({e})")
+            failed += 1
+
+if go:
+    print(f"完成：成功 {moved} 个，失败 {failed} 个")
